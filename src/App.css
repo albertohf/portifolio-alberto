@@ -193,6 +193,10 @@ nav, .header-contact { font-size: 14px; }
 .contact-section p { font-size: 17px; }
 .email-link, footer, .footer-name > span { font-size: 12px; }
 .footer-name { font-size: 14px; }
+footer { flex-wrap: wrap; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+.footer-links a { padding-block: 12px; }
+.footer-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .page-assembly figcaption { font-size: 14px; line-height: 1.6; }
 .assembly-steps { flex-wrap: wrap; gap: 10px 14px; }
 .assembly-steps li, .assembly-footer { font-size: 12px; }
