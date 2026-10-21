@@ -1,0 +1,4 @@
+:root { font-family: "Helvetica Neue", Helvetica, sans-serif; color: #111; background: #fff; font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+body { margin: 0; padding: 14px; }
+#root { margin: 0 auto; max-width: 1800px; }
+@media (max-width: 900px) { body { padding: 0; } }
