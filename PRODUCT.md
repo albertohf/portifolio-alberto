@@ -1,37 +1,21 @@
-# Product
-
+﻿# Product
 <!-- impeccable:product-schema 1 -->
-
 ## Platform
-
 web
-
 ## Users
-
-People evaluating an international architecture and interior-design studio.
-
+Empresas, agências e equipes de marketing.
 ## Product Purpose
-
-Present the studio's philosophy and selected residential projects as a premium portfolio landing page.
-
+Apresentar Alberto Fernandes e gerar contatos diretos por WhatsApp e e-mail.
 ## Positioning
-
-An editorial studio presentation where the manifesto and immersive project gallery share the first experience.
-
+Desenvolvedor fullstack e Forward Deployed Engineer que conecta estratégia, desenvolvimento e operação.
 ## Capabilities and Constraints
-
-Single responsive landing page. The supplied project names and descriptions are illustrative portfolio content.
-
+Landing page em português. Automação, agentes de IA, sites, sistemas, CRM, SEO e cibersegurança. Sem cases, clientes ou resultados inventados.
 ## Brand Commitments
-
-The studio name is “auren”. The requested identity is quiet, contemporary, minimal, and architectural.
-
+Alberto Fernandes, 35 anos, 7 anos de experiência. Foco em agências e empresas de marketing.
 ## Evidence on Hand
-
-No supplied photography; remote architectural photography is used as an illustrative placeholder.
-
+Biografia e serviços fornecidos pelo proprietário. E-mail albertohf91@gmail.com; WhatsApp +34 664528599. Fluxo explicitamente ilustrativo.
 ## Product Principles
+Clareza de negócio, contato direto, acessibilidade e responsividade.
 
-- Let project imagery lead the experience.
-- Use precision and negative space over decoration.
-- Keep interaction understated and accessible.
+## Languages
+Português de Portugal (pt-PT) e espanhol (es), com seletor no cabeçalho. A hero demonstra a montagem de uma página; não representa um projeto real.

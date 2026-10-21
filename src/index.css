@@ -1,4 +1,2 @@
-:root { font-family: "Helvetica Neue", Helvetica, sans-serif; color: #111; background: #fff; font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
-body { margin: 0; padding: 14px; }
-#root { margin: 0 auto; max-width: 1800px; }
-@media (max-width: 900px) { body { padding: 0; } }
+﻿@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{font-family:'Manrope',sans-serif;color:#24392c;background:#f6f6f0;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;font-weight:400;scroll-behavior:smooth;scroll-padding-top:30px}*{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid #6e7e3c;outline-offset:6px}::selection{background:#d5e5a6;color:#20392b}h1,h2,h3,p{margin:0}h1,h2,h3{text-wrap:balance}p{line-height:1.75}svg{flex-shrink:0}em{font-family:Georgia,'Times New Roman',serif;font-weight:400}section{scroll-margin-top:25px}html{scrollbar-color:#849073 #f6f6f0}@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
