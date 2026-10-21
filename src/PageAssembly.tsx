@@ -1,4 +1,4 @@
-﻿import { useEffect, useState, type CSSProperties } from 'react'
+﻿import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { copy, type Locale } from './content'
 
 const SCENE_MS = 20800
@@ -55,18 +55,55 @@ function FlowScene({ f }: { f: (typeof copy)[Locale]['build']['scenes']['flow'] 
 
 export default function PageAssembly({ locale, scene, setScene }: { locale: Locale, scene: number, setScene: (s: number | ((s: number) => number)) => void }) {
   const [replay, setReplay] = useState(0)
+  const [playing, setPlaying] = useState(true)
+  const [canAnimate, setCanAnimate] = useState(() => !document.hidden && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const figureRef = useRef<HTMLElement>(null)
+  const svgRef = useRef<SVGSVGElement>(null)
+  const remaining = useRef(SCENE_MS)
+  const running = playing && canAnimate
   const t = copy[locale].build
   const { names, rocket, flow } = t.scenes
   const meta = [t, rocket, flow][scene]
   const steps = scene === 0 ? t.steps : scene === 1 ? rocket.steps : flow.nodes
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const id = setTimeout(() => setScene(s => (s + 1) % 3), SCENE_MS)
-    return () => clearTimeout(id)
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let inView = false
+    function syncPlayback() {
+      setCanAnimate(inView && !document.hidden && !motion.matches)
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting
+      syncPlayback()
+    })
+    if (figureRef.current) observer.observe(figureRef.current)
+    document.addEventListener('visibilitychange', syncPlayback)
+    motion.addEventListener('change', syncPlayback)
+    return () => {
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', syncPlayback)
+      motion.removeEventListener('change', syncPlayback)
+    }
+  }, [])
+  useEffect(() => {
+    remaining.current = SCENE_MS
   }, [scene, replay])
-  return <figure className="page-assembly" data-motion-mode="reveal">
+  useEffect(() => {
+    if (!running) return
+    const started = performance.now()
+    const id = setTimeout(() => setScene(s => (s + 1) % 3), remaining.current)
+    return () => {
+      clearTimeout(id)
+      remaining.current = Math.max(0, remaining.current - (performance.now() - started))
+    }
+  }, [scene, replay, running, setScene])
+  useEffect(() => {
+    const svg = svgRef.current
+    if (running) svg?.unpauseAnimations()
+    else svg?.pauseAnimations()
+  }, [running, scene, replay])
+  return <figure ref={figureRef} className="page-assembly" data-motion-mode="loop" data-paused={!running}>
     <figcaption><span>{t.title}</span><span className="visual-symbol" aria-hidden="true">af.</span></figcaption>
-    <svg key={`${scene}-${replay}`} className="assembly-canvas" role="img" aria-labelledby="assembly-title assembly-desc" viewBox="0 0 600 430">
+    <svg ref={svgRef} key={`${scene}-${replay}`} className="assembly-canvas" role="img" aria-labelledby="assembly-title assembly-desc" viewBox="0 0 600 430">
       <title id="assembly-title">{meta.accessible}</title><desc id="assembly-desc">{meta.description}</desc>
       {scene === 0 ? <PageScene t={t} /> : scene === 1 ? <RocketScene r={rocket} /> : <FlowScene f={flow} />}
     </svg>
@@ -74,7 +111,9 @@ export default function PageAssembly({ locale, scene, setScene }: { locale: Loca
     <div className="assembly-footer">
       <div className="scene-tabs" role="group" aria-label={t.scenes.label}>{names.map((name, i) => <button key={name} type="button" aria-pressed={scene === i} onClick={() => { setScene(i); setReplay(v => v + 1) }}>{name}</button>)}</div>
       <span>{t.example}</span>
+      <button className="playback-toggle" type="button" aria-pressed={!playing} onClick={() => setPlaying(value => !value)}>{playing ? t.pause : t.play}</button>
       <button className="replay-animation" type="button" onClick={() => setReplay(value => value + 1)}><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6" /></svg>{t.replay}</button>
     </div>
   </figure>
 }
+

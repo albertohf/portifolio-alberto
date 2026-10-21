@@ -22,3 +22,20 @@ Diagram Design usa os papéis locais: paper #f6f6f0, paper-2 #e7e9dc, ink/accent
 
 ## Service readability
 Service text is 18px, scope labels 16px, titles 24–26px. Darker text, generous line spacing and larger scope boxes apply in both languages and on mobile. CRM and SEO have plain-language explanations. Each service has a labelled contact link, rather than an icon-only action.
+
+## Scroll rhythm
+Secções e serviços entram uma vez por idioma com 18px de deslocamento e 650ms de desaceleração; conteúdo visível por defeito. IntersectionObserver com Web Animations API, sem dependências. Mudanças para movimento reduzido interrompem as entradas.
+Quatro curvas de baixa opacidade percorrem o fundo visual. Deslocamento total de 50px ligado ao progresso do scroll em navegadores com animation-timeline; nos restantes, linhas estáticas. Sem reprodução contínua nem processamento JavaScript por frame.
+
+## Huashu motion and hierarchy refinement
+Source review recorded in .impeccable/huashu-review.md. Approved identity preserved. Supporting body copy raised to 16–18px; navigation and actions to 14px, animation controls to 12px with 44px targets. Background curves sit behind content.
+Hero playback has pause/resume in PT/ES; CSS/SVG playback and the scene timer stop when hidden, offscreen or reduced motion is enabled. Remaining scene time survives pauses. The browser frame anchors the assembly; scene arrival lasts 450ms. Supporting entries travel 12px over 520ms with an 80ms delay on supporting copy.
+
+## Interactive section redesign
+The initial hero remains. Supporting sections now have their own interactive behaviour, all translated in pt-PT/es:
+- Approach: three selectable working stages with a changing explanation, checklist and outcome. Numbers express the actual process order.
+- Services: six accessible selection buttons and a detail panel with a distinct illustrative visual per service: task flow, assistant conversation, page assembly, sales pipeline, search result, security layers. All descriptions remain in the markup; inactive panels use native hidden. Scope is presented as a readable 16px checklist, descriptions at 18px.
+- Agencies: before/after connection demonstration; pressing the action connects the graph and updates the operational explanation. It demonstrates a concept, not a production integration or measured result.
+- About: layered identity composition with restrained perspective that settles on hover.
+- Contact: four project choices create a relevant WhatsApp message; no form submission or backend required.
+No new dependencies. CSS finite interaction animations; reduced motion retains state changes without transitions. Visual inspection of services at 1440px and services/agency at 390px; no horizontal overflow observed. No automated tests, as requested. Production compilation completed.

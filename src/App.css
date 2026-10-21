@@ -136,4 +136,98 @@
 .hero-text{animation:hero-text-in .9s cubic-bezier(.16,1,.3,1) both}
 @keyframes hero-text-in{from{opacity:0;transform:translateY(12px)}}
 @media(prefers-reduced-motion:reduce){.hero-text{animation:none}}
-.inline-link{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+/* A shared curve rhythm follows the page without competing with its content. */
+.ambient-lines {
+  position: fixed;
+  inset: -45px 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: .11;
+}
+.ambient-lines svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  stroke: #87986b;
+  stroke-width: 1;
+}
+.ambient-lines path {
+  vector-effect: non-scaling-stroke;
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ambient-lines {
+      animation: ambient-drift linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+@keyframes ambient-drift {
+  from { transform: translateY(25px); }
+  to { transform: translateY(-25px); }
+}
+@media (max-width: 760px) {
+  .ambient-lines { opacity: .08; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambient-lines { animation: none; transform: none; }
+}
+
+/* Huashu review: readable content leads; motion supports its order. */
+#root { isolation: isolate; }
+.site-header, main, footer { position: relative; z-index: 1; }
+.ambient-lines { z-index: 0; }
+nav, .header-contact { font-size: 14px; }
+.hero-description { font-size: 18px; max-width: 45ch; }
+.hero-text { min-block-size: 290px; animation-duration: .52s; }
+.button, .text-link { font-size: 14px; }
+.hero-signature p { font-size: 14px; }
+.hero-signature p span { font-size: 12px; }
+.expertise-strip { font-size: 12px; flex-wrap: wrap; }
+.intro-copy p, .about-copy p { font-size: 17px; line-height: 1.85; }
+.agency-copy > p { font-size: 18px; }
+.agency-copy > p + p { font-size: 16px; line-height: 1.85; }
+.agency-path { font-size: 12px; flex-wrap: wrap; }
+.contact-section p { font-size: 17px; }
+.email-link, footer, .footer-name > span { font-size: 12px; }
+.footer-name { font-size: 14px; }
+.page-assembly figcaption { font-size: 14px; line-height: 1.6; }
+.assembly-steps { flex-wrap: wrap; gap: 10px 14px; }
+.assembly-steps li, .assembly-footer { font-size: 12px; }
+.scene-tabs { flex-wrap: wrap; }
+.scene-tabs button, .replay-animation { min-height: 44px; }
+.playback-toggle {
+  appearance: none;
+  font: inherit;
+  color: var(--diagram-ink);
+  background: transparent;
+  border: 1px solid var(--diagram-rule);
+  border-radius: 4px;
+  min-height: 44px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.playback-toggle:hover { background: #dce2cb; }
+.page-assembly[data-paused=true] .assembly-canvas,
+.page-assembly[data-paused=true] .assembly-canvas * {
+  animation-play-state: paused !important;
+}
+.assembly-frame { animation: none; }
+.assembly-canvas { animation: scene-arrive .45s cubic-bezier(.16,1,.3,1); }
+@keyframes scene-arrive {
+  from { opacity: .7; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 760px) {
+  .hero-text { min-block-size: 285px; }
+  .hero-actions .button, .header-contact { font-size: 14px; }
+  .header-actions { flex-wrap: wrap; gap: 8px; }
+  .agency-path { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .playback-toggle, .flow-pulse, .cloud, .rocket, .star { display: none; }
+  .assembly-canvas { animation: none; }
+  .flow-wire { stroke-dashoffset: 0; }
+}
