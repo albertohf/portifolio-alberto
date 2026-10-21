@@ -1,7 +1,7 @@
 ﻿import { useEffect, useState, type CSSProperties } from 'react'
 import { copy, type Locale } from './content'
 
-const SCENE_MS = 16000
+const SCENE_MS = 20800
 const delay = (s: number): CSSProperties => ({ animationDelay: `${s}s` })
 
 function PageScene({ t }: { t: (typeof copy)[Locale]['build'] }) {
@@ -53,8 +53,7 @@ function FlowScene({ f }: { f: (typeof copy)[Locale]['build']['scenes']['flow'] 
   </>
 }
 
-export default function PageAssembly({ locale }: { locale: Locale }) {
-  const [scene, setScene] = useState(0)
+export default function PageAssembly({ locale, scene, setScene }: { locale: Locale, scene: number, setScene: (s: number | ((s: number) => number)) => void }) {
   const [replay, setReplay] = useState(0)
   const t = copy[locale].build
   const { names, rocket, flow } = t.scenes
