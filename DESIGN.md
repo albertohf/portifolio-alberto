@@ -14,6 +14,7 @@ Foco visível, link para pular ao conteúdo, navegação sem JavaScript, ícones
 
 ## Verification scope
 Build de produção concluído e detector mecânico sem apontamentos. Inspeção de DOM em desktop e janela estreita sem overflow ou âncoras inválidas. Capturas bloqueadas pelo conector; revisão visual não concluída. O proprietário solicitou encerrar sem testes adicionais.
+Nine-service update, verified in the dev server: lint and build pass; with the page loaded in 1440, 1024, 768 and 390px frames, in pt-PT and es, there was no horizontal overflow, nine unique `service-detail-N` ids, `aria-pressed`/`aria-controls` correct, Tab visits the nine buttons with a 2px focus outline and Enter/Space switch the panel; the three video panels showed the visual and the "coming soon" slot, with no `<video>` in the DOM and no video request on load. A temporary test `media` confirmed no autoplay and no network request until play (test removed). Not verified: reduced-motion emulation (only the CSS rule was added), screen readers, real devices.
 
 ## Languages and hero motion
 Português de Portugal como idioma inicial, espanhol selecionável por PT/ES ou ?lang=es. Texto, metadados, acessibilidade e mensagens contextuais de WhatsApp acompanham o idioma. A seleção atualiza o URL sem recarregar.
@@ -34,7 +35,7 @@ Hero playback has pause/resume in PT/ES; CSS/SVG playback and the scene timer st
 ## Interactive section redesign
 The initial hero remains. Supporting sections now have their own interactive behaviour, all translated in pt-PT/es:
 - Approach: three selectable working stages with a changing explanation, checklist and outcome. Numbers express the actual process order.
-- Services: six accessible selection buttons and a detail panel with a distinct illustrative visual per service: task flow, assistant conversation, page assembly, sales pipeline, search result, security layers. All descriptions remain in the markup; inactive panels use native hidden. Scope is presented as a readable 16px checklist, descriptions at 18px.
+- Services: nine accessible selection buttons and a detail panel with a distinct illustrative visual per service: task flow, assistant conversation, page assembly, sales pipeline, search result, security layers, and for the three AI video services (Motion, Edição, Vídeo de produto) shapes on a keyframe curve, a timeline with a cut marker, a video frame with a product block and play icon (decorative, nothing plays). The video services show a discreet "Exemplos em breve" slot; a service can later carry an optional `media` (video or image) with no autoplay and `preload="none"`. On mobile the ninth button spans both columns; from 761px up the buttons use 14px vertical padding so the sticky list fits. All descriptions remain in the markup; inactive panels use native hidden. Scope is presented as a readable 16px checklist, descriptions at 18px.
 - Agencies: before/after connection demonstration; pressing the action connects the graph and updates the operational explanation. It demonstrates a concept, not a production integration or measured result.
 - About: layered identity composition with restrained perspective that settles on hover.
 - Contact: four project choices create a relevant WhatsApp message; no form submission or backend required.

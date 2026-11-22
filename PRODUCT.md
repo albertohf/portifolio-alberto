@@ -9,7 +9,7 @@ Apresentar Alberto Fernandes e gerar contatos diretos por WhatsApp e e-mail.
 ## Positioning
 Desenvolvedor fullstack e Forward Deployed Engineer que conecta estratégia, desenvolvimento e operação.
 ## Capabilities and Constraints
-Landing page em português. Automação, agentes de IA, sites, sistemas, CRM, SEO e cibersegurança. Sem cases, clientes ou resultados inventados.
+Landing page em português de Portugal (pt-PT) e espanhol (es). Automação, agentes de IA, sites, sistemas, CRM, SEO, cibersegurança e vídeos com IA (motion, edição e vídeo de produto). Sem cases, clientes ou resultados inventados. Ainda não há vídeos de exemplo.
 ## Brand Commitments
 Alberto Fernandes, 35 anos, 7 anos de experiência. Foco em agências e empresas de marketing.
 ## Evidence on Hand

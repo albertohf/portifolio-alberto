@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://albertofernandes.com/</loc>
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://albertofernandes.com/?lang=pt-PT" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://albertofernandes.com/?lang=es" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://albertofernandes.com/" />
+    <loc>https://albertohf.vercel.app/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://albertohf.vercel.app/?lang=pt-PT" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://albertohf.vercel.app/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://albertohf.vercel.app/" />
   </url>
 </urlset>
