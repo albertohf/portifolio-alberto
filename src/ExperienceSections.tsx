@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 import { copy, experienceCopy, type Locale } from './content'
 
 const whatsapp = 'https://wa.me/34664528599'
@@ -19,9 +19,25 @@ export function WorkingProcess({ locale }: { locale: Locale }) {
   </div>
 }
 
-function ServiceVisual({ index, locale }: { index: number; locale: Locale }) {
+function VideoShowcase({ videos, active, label }: { videos: { src: string; label: string }[]; active: boolean; label: string }) {
+  const refs = useRef<(HTMLVideoElement | null)[]>([])
+  useEffect(() => {
+    if (!active) {
+      refs.current.forEach(video => video?.pause())
+    }
+  }, [active])
+  function handlePlay(currentIndex: number) {
+    refs.current.forEach((video, i) => {
+      if (i !== currentIndex) video?.pause()
+    })
+  }
+  return <div className="video-gallery" role="group" aria-label={label}>{videos.map((video, i) => <figure className="video-card" key={video.src}><video ref={el => { refs.current[i] = el }} src={video.src} controls playsInline preload={active ? 'metadata' : 'none'} aria-label={video.label} onPlay={() => handlePlay(i)} /><figcaption>{video.label}</figcaption></figure>)}</div>
+}
+
+function ServiceVisual({ index, locale, active }: { index: number; locale: Locale; active: boolean }) {
   const t = experienceCopy[locale]
   const preview = t.previews[index]
+  const videos = copy[locale].services[index].videos
   return <div className={`service-visual service-visual-${index}`} key={index}>
     <div className="visual-caption"><span>{t.demo}</span><span className="visual-corner" aria-hidden="true">af.</span></div>
     {index === 1 ? <div className="conversation-demo"><div className="conversation-question">{preview.input}</div><div className="conversation-answer"><span className="assistant-symbol" aria-hidden="true">af.</span><p>{preview.output}</p></div></div>
@@ -29,6 +45,7 @@ function ServiceVisual({ index, locale }: { index: number; locale: Locale }) {
     : index === 3 ? <div className="pipeline-demo">{preview.nodes.map((node, i) => <div className="pipeline-lane" key={node}><span>{node}</span><div className="pipeline-ticket" style={{ animationDelay: `${i * 90}ms` }}><span className="ticket-line" /><span className="ticket-line short" /><span className="ticket-dot" /></div></div>)}</div>
     : index === 5 ? <div className="security-demo"><svg viewBox="0 0 160 150" aria-hidden="true"><path className="shield-outer" d="M80 12 134 32v39c0 33-28 54-54 67-26-13-54-34-54-67V32Z" /><path className="shield-inner" d="M80 31 116 45v26c0 23-18 40-36 50-18-10-36-27-36-50V45Z" /><path className="shield-check" pathLength="1" d="m61 73 13 13 28-30" /></svg><div>{preview.nodes.map(node => <span key={node}><Check />{node}</span>)}</div></div>
     : index === 4 ? <div className="search-demo"><div className="search-field"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="10" cy="10" r="6" /><path d="m15 15 5 5" /></svg>{copy[locale].services[index].title}</div><div className="search-result"><span>www.a-sua-empresa.example</span><strong>{preview.output}</strong><div /><div className="short" /></div></div>
+    : index === 6 && videos?.length ? <VideoShowcase videos={videos} active={active} label={t.videoExamples} />
     : index === 6 ? <div className="video-demo"><div className="video-stage" aria-hidden="true"><svg viewBox="0 0 300 110"><path className="motion-curve" pathLength="1" d="M14 88C70 88 90 24 150 24S230 88 286 88" /><g className="motion-key" style={{ animationDelay: '300ms' }}><rect x="5" y="79" width="18" height="18" transform="rotate(45 14 88)" /><circle cx="14" cy="88" r="5" /></g><g className="motion-key" style={{ animationDelay: '500ms' }}><rect x="141" y="15" width="18" height="18" transform="rotate(45 150 24)" /><rect x="144" y="18" width="12" height="12" /></g><g className="motion-key" style={{ animationDelay: '700ms' }}><rect x="277" y="79" width="18" height="18" transform="rotate(45 286 88)" /><path d="M286 82 292 93H280Z" /></g></svg></div>
       <div className="video-flow"><span>{preview.input}</span><span aria-hidden="true">→</span><span>{preview.output}</span></div></div>
     : <div className="automation-demo">{preview.nodes.map((node, i) => <div className="automation-node" key={node} style={{ animationDelay: `${i * 120}ms` }}><span className="automation-port" /><span>{node}</span><Check /></div>)}</div>}
@@ -40,7 +57,7 @@ export function ServiceExplorer({ locale }: { locale: Locale }) {
   const [selected, setSelected] = useState(0)
   const t = copy[locale]
   const x = experienceCopy[locale]
-  return <div className="service-explorer"><div className="service-selection"><p className="explorer-hint">{x.explore}</p><div role="group" aria-label={t.areas}>{t.services.map((service, index) => <button key={service.title} type="button" aria-pressed={selected === index} aria-controls={`service-detail-${index}`} onClick={() => setSelected(index)}><span>{service.title}</span><Direction /></button>)}</div></div><div className="service-stage">{t.services.map((service, index) => <article id={`service-detail-${index}`} key={service.title} className="service-detail" hidden={selected !== index}><ServiceVisual index={index} locale={locale} /><div className="service-detail-copy"><h3>{service.title}</h3><p>{service.text}</p><ul className="scope-list" aria-label={t.areas}>{service.tags.map(tag => <li key={tag}><Check />{tag}</li>)}</ul><a className="button" href={`${whatsapp}?text=${encodeURIComponent(service.message ?? `${t.message} ${service.title.toLowerCase()}.`)}`} target="_blank" rel="noreferrer">{service.cta ?? t.serviceCta}<Direction /></a></div></article>)}</div></div>
+  return <div className="service-explorer"><div className="service-selection"><p className="explorer-hint">{x.explore}</p><div role="group" aria-label={t.areas}>{t.services.map((service, index) => <button key={service.title} type="button" aria-pressed={selected === index} aria-controls={`service-detail-${index}`} onClick={() => setSelected(index)}><span>{service.title}</span><Direction /></button>)}</div></div><div className="service-stage">{t.services.map((service, index) => <article id={`service-detail-${index}`} key={service.title} className="service-detail" hidden={selected !== index}><ServiceVisual index={index} locale={locale} active={selected === index} /><div className="service-detail-copy"><h3>{service.title}</h3><p>{service.text}</p><ul className="scope-list" aria-label={t.areas}>{service.tags.map(tag => <li key={tag}><Check />{tag}</li>)}</ul><a className="button" href={`${whatsapp}?text=${encodeURIComponent(service.message ?? `${t.message} ${service.title.toLowerCase()}.`)}`} target="_blank" rel="noreferrer">{service.cta ?? t.serviceCta}<Direction /></a></div></article>)}</div></div>
 }
 
 export function AgencyConnection({ locale }: { locale: Locale }) {

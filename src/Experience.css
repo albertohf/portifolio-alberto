@@ -10,3 +10,55 @@
   .service-selection button { font-size: 17px; }
   .service-selection > div > button:last-child { grid-column: 1 / -1; }
 }
+
+.video-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.video-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.video-card video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  background: #1c3324;
+  border: 1px solid #bfcbb0;
+  border-radius: 4px;
+}
+
+.video-card video:focus-visible {
+  outline: 2px solid #768e55;
+  outline-offset: 3px;
+}
+
+.video-card figcaption {
+  font-size: 12px;
+  font-weight: 600;
+  color: #34482f;
+  line-height: 1.4;
+}
+
+@media (max-width: 640px) {
+  .video-gallery {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 74%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+  }
+
+  .video-card {
+    scroll-snap-align: start;
+  }
+}
